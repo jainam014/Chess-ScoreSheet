@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scoresheet</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead__title">
+        <span class="masthead__mark">&#9822;</span>
+        <h1>Scoresheet</h1>
+      </div>
+      <button id="settings-toggle" class="icon-button" aria-label="Settings" aria-expanded="false">
+        &#9881;
+      </button>
+    </header>
+
+    <section id="settings" class="settings" hidden>
+      <label class="field">
+        <span class="field__label">Search depth</span>
+        <input id="depth" type="range" min="8" max="20" step="1" value="14" />
+        <output id="depth-value" class="field__value">14</output>
+      </label>
+      <label class="field">
+        <span class="field__label">Report moves losing at least</span>
+        <select id="threshold">
+          <option value="40">40 centipawns, everything</option>
+          <option value="90" selected>90 centipawns, real errors</option>
+          <option value="200">200 centipawns, blunders only</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field__label">Skip first moves</span>
+        <input id="skip-plies" type="number" min="0" max="30" value="8" />
+      </label>
+      <p class="settings__note">
+        Higher depth is more reliable and much slower. Depth 14 takes roughly a
+        minute per game on a single thread.
+      </p>
+    </section>
+
+    <!-- Screen: who are you -->
+    <section id="screen-account" class="screen">
+      <p class="prose">Enter your Chess.com username to pull your finished games.</p>
+      <form id="account-form" class="account-form">
+        <input
+          id="username"
+          class="text-input"
+          type="text"
+          placeholder="username"
+          autocomplete="off"
+          spellcheck="false"
+          required
+        />
+        <button class="button button--primary" type="submit">Load games</button>
+      </form>
+      <p id="account-error" class="error" hidden></p>
+    </section>
+
+    <!-- Screen: pick a game -->
+    <section id="screen-games" class="screen" hidden>
+      <div class="bar">
+        <span id="games-user" class="bar__label"></span>
+        <button id="change-user" class="button button--quiet" type="button">Change</button>
+      </div>
+      <div id="games-list" class="games"></div>
+      <p id="games-empty" class="prose" hidden>No finished games found for that account.</p>
+    </section>
+
+    <!-- Screen: analysis running -->
+    <section id="screen-running" class="screen" hidden>
+      <p id="running-label" class="prose">Starting the engine</p>
+      <div class="progress"><div id="progress-fill" class="progress__fill"></div></div>
+      <p id="running-detail" class="meta"></p>
+      <button id="cancel" class="button button--quiet" type="button">Cancel</button>
+    </section>
+
+    <!-- Screen: the report -->
+    <section id="screen-report" class="screen" hidden>
+      <div class="bar">
+        <button id="back-to-games" class="button button--quiet" type="button">All games</button>
+        <a id="report-link" class="bar__link" target="_blank" rel="noreferrer">Open on Chess.com</a>
+      </div>
+
+      <div class="verdict">
+        <div class="verdict__accuracy">
+          <span id="accuracy" class="verdict__number">0</span>
+          <span class="verdict__unit">% accuracy</span>
+        </div>
+        <dl class="tally">
+          <div class="tally__item tally__item--blunder">
+            <dt>??</dt><dd id="count-blunder">0</dd>
+          </div>
+          <div class="tally__item tally__item--mistake">
+            <dt>?</dt><dd id="count-mistake">0</dd>
+          </div>
+          <div class="tally__item tally__item--inaccuracy">
+            <dt>?!</dt><dd id="count-inaccuracy">0</dd>
+          </div>
+        </dl>
+      </div>
+      <p id="report-meta" class="meta"></p>
+
+      <div id="findings" class="findings"></div>
+      <p id="findings-clean" class="prose" hidden>
+        Nothing crossed the threshold. Clean game.
+      </p>
+    </section>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

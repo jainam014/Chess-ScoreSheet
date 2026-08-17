@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Scoresheet",
+  "version": "0.1.0",
+  "description": "Reviews your finished Chess.com games with Stockfish and shows the move you should have played.",
+  "permissions": ["sidePanel", "storage"],
+  "host_permissions": ["https://api.chess.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Scoresheet"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["engine/*"],
+      "matches": []
+    }
+  ]
+}

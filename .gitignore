@@ -1,0 +1,9 @@
+# Vendored dependencies stay out of the repo on purpose: chess.js is
+# BSD-2-Clause and Stockfish (wasm builds and NNUE net) is GPL-3.0, while this
+# project is MIT. The README tells every user how to fetch them.
+/lib/
+/engine/
+
+node_modules/
+Thumbs.db
+.DS_Store

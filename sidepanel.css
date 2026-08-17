@@ -1,0 +1,464 @@
+/* Visual direction: a tournament scoresheet crossed with a Chess Informant
+   annotation column. Notation is monospace, judgements are serif, and the
+   annotation glyph hangs in the margin the way it does in a printed book. */
+
+:root {
+  --ink: #191b20;
+  --surface: #22252c;
+  --surface-raised: #282c34;
+  --rule: #333944;
+  --paper: #e6e3db;
+  --muted: #8b909b;
+  --blunder: #c4453c;
+  --mistake: #d08a3e;
+  --inaccuracy: #bfaf57;
+  --good: #6e9e68;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 0 32px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Masthead ---------------------------------------------------------------- */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  background: var(--ink);
+  z-index: 5;
+}
+
+.masthead__title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.masthead__mark {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.masthead h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.icon-button {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  color: var(--paper);
+  border-color: var(--rule);
+}
+
+/* Screens ----------------------------------------------------------------- */
+
+.screen {
+  padding: 16px;
+}
+
+.prose {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.meta {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.error {
+  margin: 12px 0 0;
+  color: var(--blunder);
+  font-size: 13px;
+}
+
+/* Controls ---------------------------------------------------------------- */
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.text-input,
+select,
+input[type="number"] {
+  width: 100%;
+  padding: 9px 11px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.text-input:focus-visible,
+select:focus-visible,
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--good);
+  outline-offset: 2px;
+}
+
+.button {
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+  padding: 9px 14px;
+  font-family: var(--sans);
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--paper);
+}
+
+.button:hover {
+  background: var(--surface-raised);
+}
+
+.button--primary {
+  background: var(--good);
+  border-color: var(--good);
+  color: #10140f;
+  font-weight: 600;
+}
+
+.button--primary:hover {
+  filter: brightness(1.08);
+  background: var(--good);
+}
+
+.button--quiet {
+  background: none;
+  border-color: transparent;
+  color: var(--muted);
+  padding: 5px 8px;
+}
+
+.button--quiet:hover {
+  color: var(--paper);
+  background: var(--surface);
+}
+
+/* Settings ---------------------------------------------------------------- */
+
+.settings {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 12px;
+}
+
+.field__label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field__value {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.field input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--good);
+}
+
+.field select,
+.field input[type="number"] {
+  grid-column: 1 / -1;
+}
+
+.settings__note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Game list --------------------------------------------------------------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.bar__label {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.bar__link {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.bar__link:hover {
+  color: var(--paper);
+}
+
+.games {
+  display: flex;
+  flex-direction: column;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: 4px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 2px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.game:hover {
+  background: var(--surface);
+}
+
+.game__result {
+  width: 4px;
+  height: 26px;
+  border-radius: 1px;
+  background: var(--muted);
+}
+
+.game--win .game__result { background: var(--good); }
+.game--loss .game__result { background: var(--blunder); }
+.game--draw .game__result { background: var(--muted); }
+
+.game__opponent {
+  font-size: 13px;
+}
+
+.game__sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.game__date {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Progress ---------------------------------------------------------------- */
+
+.progress {
+  height: 3px;
+  background: var(--surface);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.progress__fill {
+  height: 100%;
+  width: 0;
+  background: var(--good);
+  transition: width 160ms linear;
+}
+
+/* Verdict ----------------------------------------------------------------- */
+
+.verdict {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.verdict__accuracy {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.verdict__number {
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 0.9;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+
+.verdict__unit {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tally {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+}
+
+.tally__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.tally__item dt {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.tally__item dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.tally__item--blunder dt { color: var(--blunder); }
+.tally__item--mistake dt { color: var(--mistake); }
+.tally__item--inaccuracy dt { color: var(--inaccuracy); }
+
+/* Findings ---------------------------------------------------------------- */
+
+.findings {
+  margin-top: 6px;
+}
+
+.finding {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 0 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The signature: the annotation glyph hangs in the margin, set in serif
+   italic, exactly as an editor would mark up a printed game. */
+.finding__glyph {
+  grid-row: 1 / span 3;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1;
+  text-align: right;
+  padding-top: 2px;
+}
+
+.finding--blunder .finding__glyph { color: var(--blunder); }
+.finding--mistake .finding__glyph { color: var(--mistake); }
+.finding--inaccuracy .finding__glyph { color: var(--inaccuracy); }
+
+.finding__move {
+  font-family: var(--mono);
+  font-size: 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.finding__number {
+  color: var(--muted);
+}
+
+.finding__played {
+  text-decoration: line-through;
+  text-decoration-color: var(--blunder);
+  text-decoration-thickness: 1px;
+}
+
+.finding__arrow {
+  color: var(--muted);
+}
+
+.finding__best {
+  color: var(--good);
+  font-weight: 600;
+}
+
+.finding__line {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  word-break: break-word;
+}
+
+.finding__loss {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.finding__loss b {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
